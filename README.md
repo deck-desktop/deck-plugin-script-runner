@@ -37,6 +37,6 @@ run logs.
 
 ## For agents
 
-The plugin brings `deck_add_script`, `deck_set_script_enabled` and `deck_remove_script` to
+The plugin brings `add_script`, `set_script_enabled` and `remove_script` to
 Deck's MCP server. An agent can add jobs that run on this PC, every N minutes or at a time on
 chosen days, and switch or remove any job by name.

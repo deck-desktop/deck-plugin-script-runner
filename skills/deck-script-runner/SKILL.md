@@ -8,20 +8,20 @@ description: >
 
 # Deck Script Runner
 
-`deck_add_script` / `deck_set_script_enabled` / `deck_remove_script`, from the Script Runner
+`add_script` / `set_script_enabled` / `remove_script`, from the Script Runner
 plugin: the tools exist only while it is installed. File-backed: Deck's Rust scheduler picks the
-change up live, but Deck **must be running** when a job is due. `deck_list` shows every job.
+change up live, but Deck **must be running** when a job is due. `schedules_list` shows every job.
 
 ```
-deck_add_script  name: "Backup", command: "D:\scripts\backup.ps1", intervalMinutes: 120
-deck_add_script  name: "Briefing", command: "claude", args: ["-p","/morning-briefing"],
+add_script  name: "Backup", command: "D:\scripts\backup.ps1", intervalMinutes: 120
+add_script  name: "Briefing", command: "claude", args: ["-p","/morning-briefing"],
                  atTime: "07:30", days: ["Monday",...,"Friday"]
 ```
 
 - `intervalMinutes` **or** `atTime`, not both. Interval jobs ignore `days`; timed jobs default
   to Mon–Fri, so pass `days` explicitly for weekend jobs.
 - `command` takes a `.ps1` / `.bat` / `.exe` path or an inline command; `args` is a list.
-- Disable without deleting via `deck_set_script_enabled`: better than removing a job Hasan may
+- Disable without deleting via `set_script_enabled`: better than removing a job Hasan may
   want back.
 - Times are 24-hour `HH:mm`, local. Days are full English names (`"Monday"`).
 - The tools write to the **installed** Deck's config, not a dev build (`Deck-Dev`).
