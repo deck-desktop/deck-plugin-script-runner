@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (unreleased)
+
+- Its MCP tools lost the `deck_` prefix: `add_script`, `remove_script`, `set_script_enabled` (was
+  `deck_add_script`, `deck_remove_script`, `deck_set_script_enabled`). An "always allow" rule saved
+  for an old name needs adding again. Needs Deck 1.24.0.
+
 ## 1.3.0 (2026-11-01)
 
 - Runs on Linux, where a job runs a script or a program rather than an .exe. Needs Deck 1.15.0.
