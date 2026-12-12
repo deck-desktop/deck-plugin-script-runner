@@ -2,7 +2,7 @@
 function register(server, deck) {
   const { z, ok, weekday, readJson, writeJson, newId, ALL_DAYS } = deck;
   server.tool(
-    "deck_add_script",
+    "add_script",
     "Schedule a script or command to run on a repeating schedule \u2014 either every N minutes (interval) or at a time on chosen days (atTime). Command can be a path to a script (.ps1/.bat/.exe on Windows, .sh or a program on Linux) or an inline command.",
     {
       name: z.string(),
@@ -29,7 +29,7 @@ function register(server, deck) {
     }
   );
   server.tool(
-    "deck_set_script_enabled",
+    "set_script_enabled",
     "Enable or disable a scheduled script by name.",
     { name: z.string(), enabled: z.boolean() },
     async ({ name, enabled }) => {
@@ -42,7 +42,7 @@ function register(server, deck) {
     }
   );
   server.tool(
-    "deck_remove_script",
+    "remove_script",
     "Remove a scheduled script by name.",
     { name: z.string() },
     async ({ name }) => {
