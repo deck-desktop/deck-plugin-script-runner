@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 (unreleased)
+## 1.4.0 (2026-12-12)
 
 - Its MCP tools lost the `deck_` prefix: `add_script`, `remove_script`, `set_script_enabled` (was
   `deck_add_script`, `deck_remove_script`, `deck_set_script_enabled`). An "always allow" rule saved
