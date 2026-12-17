@@ -63,8 +63,11 @@ async function checkRuns() {
   for (const id of recovered) dismissNotification(SOURCE, `run:${id}`);
 }
 
-void checkRuns();
-const unlistenRuns = listen<string[]>("config-changed", (e) => {
+// Not on Deck's phone app (where window.__deck.mobile is), which imports this file for its Mobile view: the PC's
+// copy is the one that tells of failed runs.
+const onPhone = !!(window as unknown as { __deck?: { mobile?: unknown } }).__deck?.mobile;
+if (!onPhone) void checkRuns();
+const unlistenRuns = onPhone ? Promise.resolve(() => {}) : listen<string[]>("config-changed", (e) => {
   if (e.payload.includes("run-log") || e.payload.includes("run-log-vps")) void checkRuns();
 }).catch((e) => { console.warn("[script-runner] run-log listener failed", e); return () => {}; });
 
@@ -490,3 +493,8 @@ ssh vps 'sh ~/deck-scheduler/install.sh'`}
   );
 }
 
+// A pane as well as a tab, as every tool can be; and so the phone's + offers it too.
+export const PaneView = () => <ScriptRunner />;
+
+// Its tab on Deck's phone app: the scripts, a screen for each and their runs, drawn for a phone (mobile/Mobile.tsx).
+export { Mobile } from "./mobile/Mobile";
